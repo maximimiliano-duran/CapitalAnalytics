@@ -1,0 +1,4 @@
+[
+  {"nombre":"Prueba académica obligatoria","moneda":"CLP","inversion":100000,"flujos":[230000,-132000],"tasa_porcentual":15,"periodicidad":"Anual","tir_esperadas":[10,20],"van_esperado":189.035916824},
+  {"nombre":"Flujo convencional de ejemplo","moneda":"CLP","inversion":100000,"flujos":[40000,45000,50000],"tasa_porcentual":12,"periodicidad":"Anual"}
+]

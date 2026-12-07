@@ -1,0 +1,17 @@
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.py[cod]
+*.sqlite3
+*.db
+build/
+dist/
+*.spec
+*.pfx
+*.p12
+*.pem
