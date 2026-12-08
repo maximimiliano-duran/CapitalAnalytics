@@ -15,19 +15,19 @@ from components.business_dashboard import render_business_dashboard
 
 st.set_page_config(page_title="Nexvalor · Analítica",page_icon="📊",layout="wide")
 st.markdown("""<style>
-.block-container{padding-top:2rem;max-width:1400px}
+.block-container{padding-top:1.25rem;max-width:1400px}
 .hero{padding:1.5rem 2rem;border-radius:18px;background:linear-gradient(120deg,#0B1928,#17344c 68%,#235c62);color:white;margin-bottom:1.2rem;border-left:5px solid #38BFA1}
 .hero h1{color:white}.small{color:#64748b}
-.brand-nav{display:flex;align-items:center;gap:.55rem;color:#0B1928;font-weight:700;font-size:1rem;line-height:1.5;min-height:2rem;padding:.2rem 0 .35rem;margin-bottom:.6rem;overflow:visible}
+div[data-testid="stRadio"]>label{font-size:1rem;font-weight:600;color:#0B1928;line-height:1.5}
 @media(max-width:768px){
- .block-container{padding:1rem .8rem 2rem}
+ .block-container{padding:.8rem .8rem 2rem}
  .hero{padding:1rem;border-radius:12px}
  .hero h1{font-size:1.55rem;line-height:1.2}
  div[data-testid="stTabs"] button{font-size:.78rem;padding-left:.45rem;padding-right:.45rem}
  div[data-testid="stDataFrame"],div[data-testid="stDataEditor"]{max-width:100%;overflow-x:auto}
 }
 </style>""",unsafe_allow_html=True)
-st.markdown('<div class="brand-nav">NEXVALOR <span style="color:#38BFA1">·</span> Inteligencia empresarial</div>', unsafe_allow_html=True)
+st.markdown("### NEXVALOR <span style='color:#38BFA1'>·</span> Inteligencia empresarial", unsafe_allow_html=True)
 area=st.radio("Área de trabajo",["Projects · Evaluación de inversiones","Analítica empresarial"],index=1,horizontal=True,key="area_trabajo")
 if area=="Analítica empresarial":
     render_business_dashboard()
