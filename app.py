@@ -18,7 +18,7 @@ st.markdown("""<style>
 .block-container{padding-top:2rem;max-width:1400px}
 .hero{padding:1.5rem 2rem;border-radius:18px;background:linear-gradient(120deg,#0B1928,#17344c 68%,#235c62);color:white;margin-bottom:1.2rem;border-left:5px solid #38BFA1}
 .hero h1{color:white}.small{color:#64748b}
-.brand-nav{display:flex;align-items:center;gap:.55rem;color:#0B1928;font-weight:700;margin-bottom:.6rem}
+.brand-nav{display:flex;align-items:center;gap:.55rem;color:#0B1928;font-weight:700;font-size:1rem;line-height:1.5;min-height:2rem;padding:.2rem 0 .35rem;margin-bottom:.6rem;overflow:visible}
 @media(max-width:768px){
  .block-container{padding:1rem .8rem 2rem}
  .hero{padding:1rem;border-radius:12px}
@@ -117,10 +117,10 @@ with graph:
     x1,x2=st.columns(2); low=x1.number_input("Tasa mínima (%)",value=float(default_limits[0]),step=5.0,key="glo"); high=x2.number_input("Tasa máxima (%)",value=float(default_limits[1]),step=5.0,key="ghi")
     if low<=-100 or high<=low: st.warning("El rango requiere mínimo mayor que -100 % y máximo superior al mínimo.")
     else:
-        st.plotly_chart(grafico_van(cf,tir,rate,(low,high)),use_container_width=True)
+        st.plotly_chart(grafico_van(cf,tir,rate,(low,high)),use_container_width=True,config={"scrollZoom":False,"displayModeBar":False})
         if len(tir['tir'])==2 and name==EXAMPLE['name']:
             st.info("Prueba obligatoria: bajo 10 % el VAN es negativo; entre 10 % y 20 % es positivo; sobre 20 % es negativo. En ambas TIR el VAN es aproximadamente cero.")
-        st.plotly_chart(grafico_flujos(cf),use_container_width=True)
+        st.plotly_chart(grafico_flujos(cf),use_container_width=True,config={"scrollZoom":False,"displayModeBar":False})
         st.download_button("Descargar gráfico VAN (HTML)",grafico_van(cf,tir,rate,(low,high)).to_html(include_plotlyjs="cdn").encode(),file_name="grafico_van.html",mime="text/html")
 with scenarios:
     st.subheader("Análisis de escenarios")

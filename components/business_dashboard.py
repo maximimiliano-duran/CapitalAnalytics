@@ -111,10 +111,10 @@ def render_business_dashboard():
         a,b,c,d = st.columns(4)
         a.metric("Ingresos", f"{ingresos:,.0f}"); b.metric("Gastos", f"{gastos_abs:,.0f}"); c.metric("Balance", f"{ingresos-gastos_abs:,.0f}"); d.metric("Movimientos válidos", len(validas))
         mensual = validas.assign(Mes=validas["Fecha"].dt.to_period("M").dt.to_timestamp()).groupby(["Mes", "Tipo"], as_index=False)["Monto"].sum()
-        st.plotly_chart(px.bar(mensual, x="Mes", y="Monto", color="Tipo", barmode="group", title="Ingresos y gastos por mes", color_discrete_map={"Ingreso":"#38BFA1", "Gasto":"#527BA7"}), use_container_width=True)
+        st.plotly_chart(px.bar(mensual, x="Mes", y="Monto", color="Tipo", barmode="group", title="Ingresos y gastos por mes", color_discrete_map={"Ingreso":"#38BFA1", "Gasto":"#527BA7"}), use_container_width=True, config={"scrollZoom":False,"displayModeBar":False})
         categ = validas.groupby(["Categoría", "Tipo"], as_index=False)["Monto"].sum()
         if categ["Categoría"].str.strip().ne("").any():
-            st.plotly_chart(px.bar(categ, x="Categoría", y="Monto", color="Tipo", barmode="group", title="Movimientos por categoría", color_discrete_map={"Ingreso":"#38BFA1", "Gasto":"#527BA7"}), use_container_width=True)
+            st.plotly_chart(px.bar(categ, x="Categoría", y="Monto", color="Tipo", barmode="group", title="Movimientos por categoría", color_discrete_map={"Ingreso":"#38BFA1", "Gasto":"#527BA7"}), use_container_width=True, config={"scrollZoom":False,"displayModeBar":False})
         st.caption(f"Trazabilidad: archivo {archivo}; hoja {hoja}. Filas no agregadas: {len(normalizada)-len(validas)} (inválidas o duplicadas). Los montos se interpretan según el formato confirmado.")
         st.download_button("Descargar movimientos revisados (CSV)", resultado.to_csv(index=False).encode("utf-8-sig"), file_name="movimientos_revisados.csv", mime="text/csv")
     else:

@@ -4,7 +4,7 @@
 2. Elija **Projects · Evaluación de inversiones** para analizar proyectos, o **Analítica empresarial** para resumir movimientos importados.
 3. En Projects, en la barra lateral ingrese el nombre, inversión, moneda, periodicidad, tasa por período y flujos de caja. La cantidad de períodos ajusta la tabla editable.
 4. En **Ejemplos académicos**, elija la prueba obligatoria y pulse **Cargar ejemplo seleccionado**. Se espera una TIR de 10 %, otra de 20 % y VAN de CLP 189,04 al 15 %.
-5. Consulte VAN, TIR, TIRM, razón B/C, recuperaciones y flujos acumulados en Evaluación económica. Gráficos, escenarios, recomendación y fundamentos están en sus pestañas.
+5. Consulte VAN, TIR, TIRM, razón B/C, recuperaciones y flujos acumulados en Evaluación económica. Gráficos, escenarios, recomendación y fundamentos están en sus pestañas. La rueda del mouse desplaza la página sin cambiar la escala de los gráficos; la barra de controles de Plotly está desactivada para prevenir zoom accidental.
 6. Descargue resultados CSV o informe PDF. Puede importar un CSV con columna `Flujo de caja` o `flujo`.
 
 ## Analítica empresarial
