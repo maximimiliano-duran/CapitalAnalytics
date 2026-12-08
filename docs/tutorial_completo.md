@@ -11,7 +11,9 @@ python -m pip install -r requirements.txt
 streamlit run app.py --server.address 127.0.0.1
 ```
 
-Abre en el mismo equipo la dirección local que Streamlit muestra. La aplicación corre en el navegador y no envía los cálculos a una API externa. En teléfonos, la interfaz se adapta cuando se publique en un servidor accesible desde esos dispositivos; la ejecución local en `127.0.0.1` sólo abre el sitio en ese mismo equipo.
+Abre en el mismo equipo `http://127.0.0.1:8501`. Deja abierta la consola de Streamlit: la opción `runOnSave` vuelve a ejecutar la aplicación al guardar cambios en los archivos del proyecto, sin descargarlo de nuevo. Si los cambios se hicieron en GitHub desde otro equipo, primero ejecuta `git pull` desde esta carpeta.
+
+La aplicación corre en el navegador y no envía los cálculos a una API externa. En teléfonos, la interfaz se adapta cuando se publique en un servidor accesible desde esos dispositivos; la ejecución local en `127.0.0.1` sólo abre el sitio en ese mismo equipo.
 
 ## 2. Ingresar un proyecto
 

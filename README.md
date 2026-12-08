@@ -30,6 +30,8 @@ streamlit run app.py --server.address 127.0.0.1
 
 Abra la dirección local que Streamlit muestra (habitualmente `http://127.0.0.1:8501`). Así el servidor sólo escucha en este equipo.
 
+La configuración activa `runOnSave`: al guardar un cambio de código en esta misma carpeta, Streamlit vuelve a ejecutar la aplicación. Mantenga abierta la consola que inició el servidor. Si el cambio se hace en GitHub desde otro equipo, primero hay que traerlo a esta carpeta con `git pull`.
+
 ## Pruebas
 
 ```powershell
