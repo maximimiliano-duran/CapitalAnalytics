@@ -11,12 +11,14 @@ from core.scenarios import construir_escenario,comparar_escenarios
 from core.recommendations import recomendar
 from core.metrics import calcular_metricas,simular_variaciones
 from components.charts import grafico_van,grafico_flujos
+from components.business_dashboard import render_business_dashboard
 
-st.set_page_config(page_title="Evaluador de inversiones",page_icon="📊",layout="wide")
+st.set_page_config(page_title="Nexvalor · Analítica",page_icon="📊",layout="wide")
 st.markdown("""<style>
 .block-container{padding-top:2rem;max-width:1400px}
-.hero{padding:1.5rem 2rem;border-radius:18px;background:linear-gradient(120deg,#0f172a,#1e3a8a);color:white;margin-bottom:1.2rem}
+.hero{padding:1.5rem 2rem;border-radius:18px;background:linear-gradient(120deg,#0B1928,#17344c 68%,#235c62);color:white;margin-bottom:1.2rem;border-left:5px solid #38BFA1}
 .hero h1{color:white}.small{color:#64748b}
+.brand-nav{display:flex;align-items:center;gap:.55rem;color:#0B1928;font-weight:700;margin-bottom:.6rem}
 @media(max-width:768px){
  .block-container{padding:1rem .8rem 2rem}
  .hero{padding:1rem;border-radius:12px}
@@ -25,6 +27,11 @@ st.markdown("""<style>
  div[data-testid="stDataFrame"],div[data-testid="stDataEditor"]{max-width:100%;overflow-x:auto}
 }
 </style>""",unsafe_allow_html=True)
+st.markdown('<div class="brand-nav">NEXVALOR <span style="color:#38BFA1">·</span> Inteligencia empresarial</div>', unsafe_allow_html=True)
+area=st.radio("Área de trabajo",["Projects · Evaluación de inversiones","Analítica empresarial"],index=1,horizontal=True,key="area_trabajo")
+if area=="Analítica empresarial":
+    render_business_dashboard()
+    st.stop()
 EXAMPLE={"name":"Prueba académica obligatoria","investment":100000.0,"currency":"CLP","flows":[230000.0,-132000.0],"rate":15.0,"period":"Anual"}
 EXAMPLES=json.loads((Path(__file__).parent/"data"/"examples.json").read_text(encoding="utf-8"))
 def init():
@@ -33,7 +40,7 @@ def init():
 def load_example(example):
     for k,v in {"project_name":example["nombre"],"investment":example["inversion"],"currency":example["moneda"],"rate":example["tasa_porcentual"],"period":example["periodicidad"],"flows":example["flujos"]}.items(): st.session_state[k]=v
 init()
-st.markdown('<div class="hero"><h1>Evaluador inteligente de proyectos de inversión</h1><div>Ingeniería Económica · VAN, TIR múltiple, escenarios y simulación</div></div>',unsafe_allow_html=True)
+st.markdown('<div class="hero"><h1>Projects · Evaluación de inversiones</h1><div>Ingeniería económica · VAN, TIR múltiple, escenarios y simulación</div></div>',unsafe_allow_html=True)
 colintro,colbutton=st.columns([3,2]); colintro.write("Evalúa la conveniencia económica con cálculos transparentes. La recomendación depende de los supuestos que ingreses.")
 selected_name=colbutton.selectbox("Ejemplos académicos",[x["nombre"] for x in EXAMPLES],label_visibility="collapsed")
 selected_example=next(x for x in EXAMPLES if x["nombre"]==selected_name)

@@ -1,20 +1,28 @@
-# Evaluador inteligente de proyectos de inversión
+# Nexvalor · Analítica empresarial y evaluación de inversiones
 
-Aplicación web adaptable en español para evaluar proyectos mediante VAN, una o varias TIR, TIRM, razón beneficio/costo, recuperación, escenarios y simulación. Incluye ejemplos académicos con dos TIR.
+Prototipo web adaptable en español para apoyar decisiones de pequeñas empresas. La primera entrega combina el módulo **Projects** para evaluar inversiones con un MVP de analítica de ingresos y gastos mediante archivos CSV y Excel. Nexvalor es una marca de trabajo provisional.
 
 ## Objetivos
 
 Calcular e interpretar indicadores financieros, identificar ambigüedades de la TIR y explicar recomendaciones en función de los supuestos ingresados.
 
+## Módulos incluidos
+
+- **Projects:** VAN, una o varias TIR, TIRM, razón beneficio/costo, recuperación, escenarios y simulación.
+- **Analítica empresarial:** importación local de CSV/XLSX, selección de hoja, sugerencia y confirmación de columnas, resumen mensual, categoría, alertas de datos y descarga CSV con trazabilidad.
+- Los módulos de ventas avanzadas, inventario, pronóstico y automatización quedan como roadmap; todavía no forman parte de esta entrega.
+
 ## Tecnologías
 
-Python 3.11+, Streamlit, NumPy, NumPy Financial, SciPy, Pandas, Plotly, Pytest y ReportLab. No hay APIs ni servicios externos.
+Python 3.11+, Streamlit, NumPy, NumPy Financial, SciPy, Pandas, OpenPyXL, Plotly, Pytest y ReportLab. No hay APIs, servicios externos ni base de datos.
 
 ## Arquitectura
 
 - `core/`: VAN, análisis de TIR, validaciones, escenarios y recomendaciones, independiente de Streamlit.
 - `components/`: gráficos y módulos de UI.
-- `app.py`: interfaz web Streamlit adaptable con seis secciones.
+- `app.py`: selector adaptable de áreas de trabajo.
+- `services/empresas.py`: normalización empresarial trazable, sin dependencia de Streamlit.
+- `components/business_dashboard.py`: interfaz del MVP empresarial.
 - `tests/`: pruebas unitarias del motor matemático.
 - `docs/`: requerimientos, fundamentos, plan de pruebas y manual.
 
@@ -42,7 +50,9 @@ El plan en `docs/plan_de_pruebas.md` identifica las pruebas que fueron ejecutada
 
 ## Uso
 
-Complete los datos de la barra lateral, edite los flujos de los períodos 1..n o importe CSV. La inversión inicial es automáticamente el flujo negativo del período cero. El selector superior permite cargar la prueba obligatoria y otros ejemplos. Las pestañas presentan evaluación, gráfico VAN/tasa, escenarios y simulación, recomendación y fundamentos.
+En **Projects**, complete los datos de la barra lateral, edite los flujos de los períodos 1..n o importe CSV. En **Analítica empresarial**, pruebe los datos demostrativos o importe CSV/XLSX; revise y confirme las asignaciones de fecha, monto y tipo antes de obtener resultados. Consulte el tutorial completo en `docs/tutorial_completo.md`.
+
+Los archivos se procesan en la sesión de esta aplicación local y no se persisten en una base de datos. No uses archivos confidenciales si el servidor se comparte en una red. El prototipo no autentica usuarios ni ofrece almacenamiento multiusuario.
 
 Los escenarios Optimista y Pesimista usan supuestos de referencia visibles en pantalla. El escenario personalizado permite variar ingresos, egresos, inversión y tasa, además de editar cada flujo. Los resultados se pueden descargar en CSV y PDF.
 

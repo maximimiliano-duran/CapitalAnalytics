@@ -1,6 +1,6 @@
 # Plan y resultados de pruebas
 
-Ejecución efectuada en Windows con Python 3.11: `python -m pytest -q`. Resultado observado el 7 de diciembre de 2026: **26 passed** (0 fallidas). También se ejecutó `python -m compileall -q app.py core components` sin errores. Streamlit se abrió en `127.0.0.1:8765`; la interfaz respondió y se revisó visualmente en ancho de 390 px. No se observaron errores en la consola del navegador.
+Ejecución efectuada en Windows con Python 3.11: `python -m pytest -q`. Resultado observado el 7 de diciembre de 2026: **30 passed** (0 fallidas), incluidos los cuatro casos nuevos de normalización empresarial. También se ejecutó `python -m compileall -q app.py core components services` sin errores. La aplicación Streamlit permanece abierta localmente en `http://127.0.0.1:8502/` para revisión. La vista se responde por HTTP; la revisión funcional del flujo nuevo se cubre con pruebas unitarias del normalizador.
 
 | ID | Escenario y datos/pasos | Resultado esperado | Resultado obtenido |
 |---|---|---|---|
@@ -29,5 +29,9 @@ Ejecución efectuada en Windows con Python 3.11: `python -m pytest -q`. Resultad
 | CP-023 | Variar inversión y flujos futuros | Simulación proporcional sin mutar datos | Aprobado por `test_simulacion_varia_inversion_y_todos_los_flujos_futuros` |
 | CP-024 | Variación no finita | Rechazar entrada inválida | Aprobado por `test_simulacion_rechaza_entradas_no_finitas` |
 | CP-025 | Tabla de flujo descontado | Acumulado nominal y descontado coinciden con VAN | Aprobado por `test_tabla_incluye_acumulado_nominal_y_descontado` |
+| CP-026 | Sugerencia de columnas con alias conocidos | Detectar equivalencias normalizadas exactas | Aprobado por `test_sugerencias_normalizan_acentos_y_espacios` |
+| CP-027 | Monto chileno `1.234,50`, gasto y fuente original | Normalizar signo y conservar trazabilidad | Aprobado por `test_normaliza_formato_chileno_y_preserva_trazabilidad` |
+| CP-028 | Fecha/monto inválido y registro repetido | Informar filas y excluirlas del resumen | Aprobado por `test_invalidas_y_duplicadas_se_marcan_y_no_se_resumen` |
+| CP-029 | Tipo no reconocido y monto de gasto | Señalar ambigüedad, sin incluir tipo desconocido | Aprobado por `test_tipo_gasto_define_signo_y_tipo_no_reconocido_se_alerta` |
 
 Para comparar el trabajo de Benja también se ejecutó `run_tests.ps1` con Windows PowerShell en su carpeta: **9 aprobadas, 0 fallidas**, junto con renderizado de formulario y arranque/cierre de ventana a 1380×860. Su script requiere Windows PowerShell/.NET Framework; al invocarlo desde PowerShell 7 falló al compilar por referencias de WinForms, antes de iniciar sus casos. La revisión móvil de Streamlit fue manual y confirma disposición vertical de controles y desplazamiento de pestañas; no equivale a una prueba en teléfonos físicos.
