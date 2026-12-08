@@ -1,3 +1,3 @@
 # Requerimientos y cobertura
 
-La aplicación implementa ingreso de inversión, moneda, horizonte, flujos editables, tasa y periodicidad; VAN con tabla descontada; análisis polinómico de todas las TIR admisibles; gráfico Plotly; escenarios base/optimista/pesimista/personalizado; recomendaciones por reglas; y caso de dos TIR. Ver cobertura técnica en `plan_de_pruebas.md`.
+La aplicación web adaptable implementa ingreso de inversión, moneda, horizonte, flujos editables, tasa y periodicidad; VAN con acumulados nominales y descontados; análisis polinómico de todas las TIR admisibles; TIRM, razón beneficio/costo y recuperaciones simple/descontada; gráficos Plotly; ocho ejemplos académicos; escenarios y simulación de variaciones; descargas CSV/PDF/HTML; recomendaciones por reglas; y el caso de dos TIR. El motor financiero permanece separado de Streamlit y no usa servicios, API ni base de datos externa. Ver cobertura técnica en `plan_de_pruebas.md`.

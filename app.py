@@ -1,5 +1,7 @@
 """Evaluador inteligente de proyectos de inversión."""
 import io
+import json
+from pathlib import Path
 import pandas as pd
 import streamlit as st
 from core.van import van,tabla_descuento,clasificar_van
@@ -7,20 +9,35 @@ from core.tir import analizar_tir
 from core.validation import validar_entrada
 from core.scenarios import construir_escenario,comparar_escenarios
 from core.recommendations import recomendar
+from core.metrics import calcular_metricas,simular_variaciones
 from components.charts import grafico_van,grafico_flujos
 
 st.set_page_config(page_title="Evaluador de inversiones",page_icon="📊",layout="wide")
-st.markdown("""<style>.block-container{padding-top:2rem;max-width:1400px}.hero{padding:1.5rem 2rem;border-radius:18px;background:linear-gradient(120deg,#0f172a,#1e3a8a);color:white;margin-bottom:1.2rem}.hero h1{color:white}.small{color:#64748b}</style>""",unsafe_allow_html=True)
+st.markdown("""<style>
+.block-container{padding-top:2rem;max-width:1400px}
+.hero{padding:1.5rem 2rem;border-radius:18px;background:linear-gradient(120deg,#0f172a,#1e3a8a);color:white;margin-bottom:1.2rem}
+.hero h1{color:white}.small{color:#64748b}
+@media(max-width:768px){
+ .block-container{padding:1rem .8rem 2rem}
+ .hero{padding:1rem;border-radius:12px}
+ .hero h1{font-size:1.55rem;line-height:1.2}
+ div[data-testid="stTabs"] button{font-size:.78rem;padding-left:.45rem;padding-right:.45rem}
+ div[data-testid="stDataFrame"],div[data-testid="stDataEditor"]{max-width:100%;overflow-x:auto}
+}
+</style>""",unsafe_allow_html=True)
 EXAMPLE={"name":"Prueba académica obligatoria","investment":100000.0,"currency":"CLP","flows":[230000.0,-132000.0],"rate":15.0,"period":"Anual"}
+EXAMPLES=json.loads((Path(__file__).parent/"data"/"examples.json").read_text(encoding="utf-8"))
 def init():
     defaults={"project_name":"Nuevo proyecto","investment":100000.0,"currency":"CLP","rate":12.0,"period":"Anual","flows":[50000.0,60000.0,70000.0],"graph_limits":None}
     for k,v in defaults.items(): st.session_state.setdefault(k,v)
-def load_example():
-    for k,v in {"project_name":EXAMPLE["name"],"investment":EXAMPLE["investment"],"currency":EXAMPLE["currency"],"rate":EXAMPLE["rate"],"period":EXAMPLE["period"],"flows":EXAMPLE["flows"]}.items(): st.session_state[k]=v
+def load_example(example):
+    for k,v in {"project_name":example["nombre"],"investment":example["inversion"],"currency":example["moneda"],"rate":example["tasa_porcentual"],"period":example["periodicidad"],"flows":example["flujos"]}.items(): st.session_state[k]=v
 init()
-st.markdown('<div class="hero"><h1>Evaluador inteligente de proyectos de inversión</h1><div>Ingeniería Económica · VAN, TIR múltiple, escenarios y sensibilidad</div></div>',unsafe_allow_html=True)
-colintro,colbutton=st.columns([4,1]); colintro.write("Evalúa la conveniencia económica con cálculos transparentes. La recomendación depende de los supuestos que ingreses.")
-if colbutton.button("Cargar prueba obligatoria",type="primary",use_container_width=True): load_example(); st.rerun()
+st.markdown('<div class="hero"><h1>Evaluador inteligente de proyectos de inversión</h1><div>Ingeniería Económica · VAN, TIR múltiple, escenarios y simulación</div></div>',unsafe_allow_html=True)
+colintro,colbutton=st.columns([3,2]); colintro.write("Evalúa la conveniencia económica con cálculos transparentes. La recomendación depende de los supuestos que ingreses.")
+selected_name=colbutton.selectbox("Ejemplos académicos",[x["nombre"] for x in EXAMPLES],label_visibility="collapsed")
+selected_example=next(x for x in EXAMPLES if x["nombre"]==selected_name)
+if colintro.button("Cargar ejemplo seleccionado",type="primary",use_container_width=True): load_example(selected_example); st.rerun()
 with st.sidebar:
     st.header("Proyecto")
     st.text_input("Nombre",key="project_name")
@@ -51,7 +68,7 @@ errors=validar_entrada(name,inv,flows,rate*100,st.session_state.period)
 if errors:
     for e in errors: st.error(e)
     st.stop()
-cf=[-inv]+flows; value=van(cf,rate); tir=analizar_tir(cf); rec=recomendar(value,cf,tir,rate,currency); discounted=tabla_descuento(cf,rate)
+cf=[-inv]+flows; value=van(cf,rate); tir=analizar_tir(cf); rec=recomendar(value,cf,tir,rate,currency); discounted=tabla_descuento(cf,rate); extra=calcular_metricas(cf,rate)
 main,evaluation,graph,scenarios,advice,theory=st.tabs(["Inicio","Evaluación económica","Análisis gráfico","Simulador de escenarios","Recomendación inteligente","Fundamentos teóricos"])
 with main:
     st.subheader("Evalúa antes de invertir")
@@ -66,7 +83,14 @@ with evaluation:
     st.markdown("**Procedimiento del VAN**")
     pieces=[f"({x:,.2f})/(1+{rate:.8g})^{t}" for t,x in enumerate(cf)]
     st.code("\n".join(["VAN = Σ FCₜ / (1+r)ᵗ", f"VAN = {' + '.join(pieces)}", f"VAN = {currency} {value:,.2f}"]),language="text")
-    st.markdown("**Flujos descontados y acumulados**"); st.dataframe(pd.DataFrame(discounted).style.format({"Flujo":"{:,.2f}","Factor":"{:.6f}","Valor presente":"{:,.2f}","VP acumulado":"{:,.2f}"}),hide_index=True,use_container_width=True)
+    labels=st.columns(4)
+    labels[0].metric("TIRM", "No disponible" if extra["tirm"] is None else f"{extra['tirm']*100:.2f}%")
+    labels[1].metric("Razón B/C", "No disponible" if extra["beneficio_costo"] is None else f"{extra['beneficio_costo']:.3f}")
+    labels[2].metric("Recuperación simple", "No recupera" if extra["recuperacion_simple"] is None else f"{extra['recuperacion_simple']:.2f} períodos")
+    labels[3].metric("Recuperación descontada", "No recupera" if extra["recuperacion_descontada"] is None else f"{extra['recuperacion_descontada']:.2f} períodos")
+    st.caption("La TIRM usa la tasa ingresada para financiar egresos y reinvertir ingresos. Los períodos de recuperación se interpolan y sólo se informan si el saldo recuperado se mantiene hasta el final.")
+    if extra["recupera_y_recae"]: st.warning("El flujo cruza temporalmente el punto de recuperación y luego vuelve a saldo negativo; por eso no se informa una recuperación final.")
+    st.markdown("**Flujos descontados y acumulados**"); st.dataframe(pd.DataFrame(discounted).style.format({"Flujo":"{:,.2f}","Factor":"{:.6f}","Valor presente":"{:,.2f}","VP acumulado":"{:,.2f}","Flujo acumulado":"{:,.2f}"}),hide_index=True,use_container_width=True)
     with st.expander("Detalle de TIR y método"):
         st.write(tir["mensaje"]); st.write(f"Cambios de signo: {tir['cambios_signo']}. Las tasas reportadas se verifican sustituyéndolas en el VAN.")
         st.caption("Se resuelve el polinomio en x=1/(1+r), se filtran raíces reales con x>0, y se inspeccionan raíces de la derivada para recuperar raíces repetidas sin cambio de signo. La precisión depende del condicionamiento y magnitud de los coeficientes; las raíces casi coincidentes pueden ser difíciles de distinguir.")
@@ -113,6 +137,28 @@ with scenarios:
         st.bar_chart(pd.DataFrame(rows).set_index("Escenario")[["VAN"]])
         st.caption("Optimista supone +10 % en flujos positivos, egresos 10 % menos y tasa 1 punto menor. Pesimista supone −10 % ingresos, egresos 10 % mayores, inversión +10 % y tasa 1 punto mayor. Ajusta el escenario personalizado según tus supuestos.")
     except ValueError as e: st.error(str(e))
+    st.divider()
+    st.subheader("Simulador de cambios")
+    st.write("Prueba variaciones en inversión, flujos futuros y tasa sin modificar el proyecto base.")
+    s1,s2,s3=st.columns(3)
+    delta_inv=s1.slider("Variación de inversión (%)",-50,100,0,5,key="sim_inv")
+    delta_flows=s2.slider("Variación de flujos futuros (%)",-100,100,0,5,key="sim_flows")
+    delta_rate=s3.slider("Variación de tasa (puntos porcentuales)",-20,20,0,1,key="sim_rate")
+    simulated_rate=rate+delta_rate/100
+    if simulated_rate<=-1:
+        st.warning("La tasa simulada debe ser mayor que −100 %.")
+    else:
+        try:
+            simulated_flows=simular_variaciones(cf,delta_inv,delta_flows)
+            simulated_npv=van(simulated_flows,simulated_rate)
+            simulated_irr=analizar_tir(simulated_flows)
+            s4,s5,s6=st.columns(3)
+            s4.metric("VAN simulado",f"{currency} {simulated_npv:,.2f}",delta=f"{simulated_npv-value:,.2f} vs. base")
+            s5.metric("Tasa simulada",f"{simulated_rate*100:.2f}%")
+            s6.metric("TIR detectadas",", ".join(f"{root*100:.3g}%" for root in simulated_irr["tir"]) or "Sin TIR admisible")
+            st.caption("Las variaciones se aplican a una copia del flujo. La recomendación del proyecto base no cambia.")
+        except (ValueError,OverflowError) as e:
+            st.error(f"No se pudo calcular la simulación: {e}")
 with advice:
     st.subheader(f"Decisión: {rec['decision']}")
     for reason in rec['justificacion']: st.markdown(f"- {reason}")

@@ -1,6 +1,6 @@
 # Evaluador inteligente de proyectos de inversión
 
-Aplicación local en español para evaluar proyectos mediante VAN, detección de una o varias TIR, análisis de sensibilidad y escenarios. Incluye el caso académico obligatorio con dos TIR.
+Aplicación web adaptable en español para evaluar proyectos mediante VAN, una o varias TIR, TIRM, razón beneficio/costo, recuperación, escenarios y simulación. Incluye ejemplos académicos con dos TIR.
 
 ## Objetivos
 
@@ -14,7 +14,7 @@ Python 3.11+, Streamlit, NumPy, NumPy Financial, SciPy, Pandas, Plotly, Pytest y
 
 - `core/`: VAN, análisis de TIR, validaciones, escenarios y recomendaciones, independiente de Streamlit.
 - `components/`: gráficos y módulos de UI.
-- `app.py`: interfaz de seis secciones con estado local de sesión.
+- `app.py`: interfaz web Streamlit adaptable con seis secciones.
 - `tests/`: pruebas unitarias del motor matemático.
 - `docs/`: requerimientos, fundamentos, plan de pruebas y manual.
 
@@ -25,10 +25,10 @@ py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-streamlit run app.py
+streamlit run app.py --server.address 127.0.0.1
 ```
 
-Abra la dirección local que Streamlit muestra (habitualmente `http://localhost:8501`).
+Abra la dirección local que Streamlit muestra (habitualmente `http://127.0.0.1:8501`). Así el servidor sólo escucha en este equipo.
 
 ## Pruebas
 
@@ -40,7 +40,7 @@ El plan en `docs/plan_de_pruebas.md` identifica las pruebas que fueron ejecutada
 
 ## Uso
 
-Complete los datos de la barra lateral, edite los flujos de los períodos 1..n o importe CSV. La inversión inicial es automáticamente el flujo negativo del período cero. Use **Cargar prueba obligatoria** para cargar -100.000, 230.000, -132.000 y tasa 15 %. Las pestañas presentan evaluación, gráfico VAN/tasa, escenarios, recomendación y fundamentos.
+Complete los datos de la barra lateral, edite los flujos de los períodos 1..n o importe CSV. La inversión inicial es automáticamente el flujo negativo del período cero. El selector superior permite cargar la prueba obligatoria y otros ejemplos. Las pestañas presentan evaluación, gráfico VAN/tasa, escenarios y simulación, recomendación y fundamentos.
 
 Los escenarios Optimista y Pesimista usan supuestos de referencia visibles en pantalla. El escenario personalizado permite variar ingresos, egresos, inversión y tasa, además de editar cada flujo. Los resultados se pueden descargar en CSV y PDF.
 

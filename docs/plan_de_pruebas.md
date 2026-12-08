@@ -1,6 +1,6 @@
 # Plan y resultados de pruebas
 
-Ejecución efectuada en Windows con Python 3.11: `python -m pytest -q`. Resultado observado: **20 passed** (0 fallidas). También se ejecutó `python -m compileall -q app.py core components` sin errores y se levantó Streamlit en puerto local 8765; una solicitud HTTP a `/` devolvió 200.
+Ejecución efectuada en Windows con Python 3.11: `python -m pytest -q`. Resultado observado el 7 de diciembre de 2026: **26 passed** (0 fallidas). También se ejecutó `python -m compileall -q app.py core components` sin errores. Streamlit se abrió en `127.0.0.1:8765`; la interfaz respondió y se revisó visualmente en ancho de 390 px. No se observaron errores en la consola del navegador.
 
 | ID | Escenario y datos/pasos | Resultado esperado | Resultado obtenido |
 |---|---|---|---|
@@ -23,5 +23,11 @@ Ejecución efectuada en Windows con Python 3.11: `python -m pytest -q`. Resultad
 | CP-017 | Sustituir cada raíz de la prueba obligatoria en VAN | Residuo bajo 1e-6 | Aprobado por `test_verificar_van_en_raices` |
 | CP-018 | Entrada válida con unidad mensual; incoherencia en periodicidad | Rechazar opciones distintas de mensual/anual | Aprobado por `test_consistencia_periodicidad` y `test_campos_invalidos` |
 | CP-019 | VAN negativo y VAN positivo con TIR múltiples | Rechazar y aceptar según VAN | Aprobado por `test_recomendacion_rechazar` y `test_discrepancia_multiples_tir` |
+| CP-020 | TIRM y razón B/C en `[-100,60,60]`, r=10 % | Valores por valor presente/futuro | Aprobado por `test_metricas_con_recuperacion_total` |
+| CP-021 | Recuperación temporal que vuelve a saldo negativo | No reportar recupero final y advertir | Aprobado por `test_recuperacion_temporal_que_vuelve_a_negativo_se_descarta` |
+| CP-022 | Flujos sólo negativos | No inventar TIRM ni recuperación | Aprobado por `test_metricas_sin_ingresos_o_egresos_no_inventa_ratios` |
+| CP-023 | Variar inversión y flujos futuros | Simulación proporcional sin mutar datos | Aprobado por `test_simulacion_varia_inversion_y_todos_los_flujos_futuros` |
+| CP-024 | Variación no finita | Rechazar entrada inválida | Aprobado por `test_simulacion_rechaza_entradas_no_finitas` |
+| CP-025 | Tabla de flujo descontado | Acumulado nominal y descontado coinciden con VAN | Aprobado por `test_tabla_incluye_acumulado_nominal_y_descontado` |
 
-La prueba de integración HTTP confirma que Streamlit sirve la aplicación. No automatiza interacciones visuales del navegador. La aplicación fue compilada y los módulos financieros se probaron separadamente.
+Para comparar el trabajo de Benja también se ejecutó `run_tests.ps1` con Windows PowerShell en su carpeta: **9 aprobadas, 0 fallidas**, junto con renderizado de formulario y arranque/cierre de ventana a 1380×860. Su script requiere Windows PowerShell/.NET Framework; al invocarlo desde PowerShell 7 falló al compilar por referencias de WinForms, antes de iniciar sus casos. La revisión móvil de Streamlit fue manual y confirma disposición vertical de controles y desplazamiento de pestañas; no equivale a una prueba en teléfonos físicos.

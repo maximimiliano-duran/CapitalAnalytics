@@ -9,10 +9,11 @@ def van(flujos, tasa):
     return float(sum(cf / (1 + tasa) ** t for t, cf in enumerate(flujos)))
 
 def tabla_descuento(flujos, tasa):
-    filas=[]; acumulado=0.0
+    filas=[]; acumulado=0.0; flujo_acumulado=0.0
     for t, cf in enumerate(flujos):
         vp=float(cf/(1+tasa)**t); acumulado+=vp
-        filas.append({"Periodo":t,"Flujo":float(cf),"Factor":float(1/(1+tasa)**t),"Valor presente":vp,"VP acumulado":acumulado})
+        flujo_acumulado+=float(cf)
+        filas.append({"Periodo":t,"Flujo":float(cf),"Factor":float(1/(1+tasa)**t),"Valor presente":vp,"VP acumulado":acumulado,"Flujo acumulado":flujo_acumulado})
     return filas
 
 def clasificar_van(valor, escala=1.0, tol=ZERO_TOL):

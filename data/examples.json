@@ -1,4 +1,10 @@
 [
-  {"nombre":"Prueba académica obligatoria","moneda":"CLP","inversion":100000,"flujos":[230000,-132000],"tasa_porcentual":15,"periodicidad":"Anual","tir_esperadas":[10,20],"van_esperado":189.035916824},
-  {"nombre":"Flujo convencional de ejemplo","moneda":"CLP","inversion":100000,"flujos":[40000,45000,50000],"tasa_porcentual":12,"periodicidad":"Anual"}
+  {"nombre":"Prueba académica obligatoria","moneda":"CLP","inversion":100000,"flujos":[230000,-132000],"tasa_porcentual":15,"periodicidad":"Anual"},
+  {"nombre":"Proyecto convencional","moneda":"CLP","inversion":100000,"flujos":[40000,45000,50000],"tasa_porcentual":12,"periodicidad":"Anual"},
+  {"nombre":"Cierre ambiental: dos TIR, tasa 5 %","moneda":"CLP","inversion":10000,"flujos":[26000,-16500],"tasa_porcentual":5,"periodicidad":"Anual"},
+  {"nombre":"Cierre ambiental: dos TIR, tasa 25 %","moneda":"CLP","inversion":10000,"flujos":[26000,-16500],"tasa_porcentual":25,"periodicidad":"Anual"},
+  {"nombre":"Proyecto A: mayor VAN por escala","moneda":"CLP","inversion":100000,"flujos":[45000,50000,55000],"tasa_porcentual":12,"periodicidad":"Anual"},
+  {"nombre":"Proyecto B: mayor TIR, menor escala","moneda":"CLP","inversion":20000,"flujos":[14000,14000,14000],"tasa_porcentual":12,"periodicidad":"Anual"},
+  {"nombre":"Flujos sin TIR real","moneda":"CLP","inversion":10000,"flujos":[15000,-10000],"tasa_porcentual":10,"periodicidad":"Anual"},
+  {"nombre":"TIR negativa","moneda":"CLP","inversion":10000,"flujos":[4000,4000],"tasa_porcentual":10,"periodicidad":"Anual"}
 ]
